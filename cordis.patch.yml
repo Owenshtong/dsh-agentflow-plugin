@@ -1,0 +1,4 @@
+- insert:
+    - id: agent-flow-studio
+      name: '@local/agent-flow-studio'
+      config: {}

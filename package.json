@@ -1,0 +1,37 @@
+{
+  "name": "@local/agent-flow-studio",
+  "version": "1.9.5",
+  "private": true,
+  "type": "module",
+  "description": "Visual IDE for designing and running DSH agent flows: specialist agent templates, parallel and serial agent DAGs, per-agent README, tool permissions, output formats, upstream data feeding, and a human approval gate before a run.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

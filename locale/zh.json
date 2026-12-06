@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Agent Flow Studio",
+    "description": "可复用的专家 agent 模板，加上一块画布把模板组合成并行或串行的 agent 流程。每个 agent 节点都有自己的 README（角色说明）、工具权限和输出格式；每条连线可以选择上游向下游传递什么（完整产出、简短摘要、结构化 JSON，或只表达顺序）。flow_list、flow_templates、flow_design、flow_run 工具让 agent 用模板设计流程并存成草稿。草稿不能运行：用户在左侧栏 Agent Flow Studio 面板里审查、修改并点「批准」，只有已批准的流程才能被 flow_run 执行。流程保存在 $DSH_HOME/agent-flows，下每个 agent 一份 README.md。工具权限在派生 agent 调用工具时强制执行，因此预设挂载的工具同样受限。 agent 权限支持能力组合（读取、写入、执行、联网、派生、计划、交付）并在调用工具时强制执行；权限列表里鼠标悬停工具名会显示该工具的作用。 每个节点默认作为独立的顶层 Session 运行，有自己的对话，并且可以自己再派生 subagent；流程也可以切换成一次性子 agent 执行。 每次运行的节点会话会归到一个排在项目工作区下方的运行文件夹（<项目>/.agent-flow-runs/<flow>-<time>）。 连线可设为阻塞（默认：节点等待该上游）或非阻塞；节点 prompt 会带 Input status 清单，输出/JSON schema 校验会决定下游是否启动。 节点继承父会话的权限预设（可直接读写项目文件夹而不是运行子文件夹），flow 可声明额外文件夹（只读/读写）。",
+    "detail": "docs/DETAIL.md"
+  }
+}
